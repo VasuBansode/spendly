@@ -24,7 +24,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-            <a href="#how-it-works" class="btn-primary">See how it works</a>
+            <a href="#" class="btn-primary" id="open-demo-modal">See how it works</a>
         </div>
     </div>
 
@@ -105,5 +105,55 @@
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
     </div>
 </section>
+
+<!-- Demo modal -->
+<div id="demo-modal" class="demo-modal" aria-modal="true" role="dialog" aria-label="Product demo" hidden>
+    <div class="demo-modal-backdrop"></div>
+    <div class="demo-modal-box">
+        <button class="demo-modal-close" aria-label="Close">&times;</button>
+        <div class="demo-modal-video">
+            <iframe
+                id="demo-iframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1"
+                title="Spendly demo"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var modal    = document.getElementById('demo-modal');
+    var iframe   = document.getElementById('demo-iframe');
+    var trigger  = document.getElementById('open-demo-modal');
+    var close    = modal.querySelector('.demo-modal-close');
+    var backdrop = modal.querySelector('.demo-modal-backdrop');
+
+    function openModal(e) {
+        e.preventDefault();
+        iframe.src = iframe.dataset.src;
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        iframe.src = '';
+        modal.hidden = true;
+        document.body.style.overflow = '';
+    }
+
+    trigger.addEventListener('click', openModal);
+    close.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+}());
+</script>
 
 {% endblock %}
